@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#334155" stroke-width="0.5" opacity="0.25">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="400" y1="0" x2="400" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="800" y1="0" x2="800" y2="300"/>
+    <line x1="1000" y1="0" x2="1000" y2="300"/>
+  </g>
+
+  <!-- Animated Data Flow Lines (Background Layer) -->
+  <g fill="none" stroke="url(#accentGrad)" stroke-width="2" opacity="0.35">
+    <path d="M 80 230 Q 300 180 600 220 T 1120 200" stroke-dasharray="8 8">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 100 80 Q 400 40 700 90 T 1100 60" stroke-dasharray="6 10">
+      <animate attributeName="stroke-dashoffset" from="0" to="32" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Animated Database/Employee Graph Nodes (Background Layer) -->
+  <g opacity="0.5">
+    <circle cx="130" cy="80" r="6" fill="#38bdf8">
+      <animate attributeName="r" values="5;8;5" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1070" cy="70" r="6" fill="#c084fc">
+      <animate attributeName="r" values="6;9;6" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="230" r="5" fill="#818cf8">
+      <animate attributeName="r" values="4;7;4" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1020" cy="220" r="5" fill="#38bdf8">
+      <animate attributeName="r" values="5;8;5" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Foreground Title & Subtitle (Always on top) -->
+  <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="140" y="75" width="920" height="150" rx="12" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+    <text x="600" y="138" font-size="42" font-weight="800" fill="#f8fafc" letter-spacing="0.5" filter="url(#glow)">
+      Awesome Unified HCM Database
+    </text>
+    <text x="600" y="182" font-size="18" font-weight="500" fill="#cbd5e1">
+      Single-Database HCM Architecture • Unified Employee Records • Core HRIS • People Data Warehousing
+    </text>
+  </g>
+</svg>
